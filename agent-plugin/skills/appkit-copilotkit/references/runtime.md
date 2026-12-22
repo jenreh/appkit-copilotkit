@@ -223,8 +223,8 @@ app:
   restart or dev reload, which can also drop a pending approval's tool result.
 - `database` (`SqlConversationStore`) keeps threads in the app database through
   `get_asyncdb_session()`. It needs the tables `copilotkit_conversations` and
-  `copilotkit_conversation_entries` (Alembic migration
-  `2026_12_09_add_copilotkit_conversations.py`; write your own app's by hand, no
+  `copilotkit_conversation_entries` (template: the appkit repository,
+  `alembic/versions/2026_12_09_add_copilotkit_conversations.py`; write your own app's by hand, no
   autogenerate) and the database `encryption_key`: message contents, titles,
   metadata and pending tool calls are encrypted at rest. Pass
   `SqlConversationStore(session_factory)` to use another async session (tests use
@@ -248,8 +248,16 @@ app:
 
 ## A2UI surfaces
 
-Set `a2ui: true` on an agent (or register `AgentRegistration(a2ui=True)`) and
-mount the provider with `ck(..., a2ui=True)`. The agent gets `render_a2ui`,
+Configured agents: set `a2ui: true`. Agents in code need both the tools and the flag:
+
+```python
+from appkit_copilotkit.a2ui_tools import a2ui_toolset
+
+agent = Agent(model, toolsets=[a2ui_toolset()])  # or a2ui_toolset([catalog_id])
+registry.register(AgentRegistration(agent_id="surfaces", agent=agent, a2ui=True))
+```
+
+Mount the provider with `ck(..., a2ui=True)`. The agent gets `render_a2ui`,
 `update_a2ui_data` and `delete_a2ui_surface` (`appkit_copilotkit.a2ui_tools`).
 The model writes the surface in A2UI Express, `root = ...` first; the runtime
 streams the growing surface as `a2ui-surface` activity snapshots while the tool

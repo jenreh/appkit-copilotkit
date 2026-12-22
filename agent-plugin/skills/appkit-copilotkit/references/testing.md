@@ -244,7 +244,7 @@ assert await plan_route(ctx, ["kiel"]) == "A route needs a start and a destinati
 Router tests that run on a `TestClient` drive the app in their own event loop, so
 give the store a file-backed SQLite database with `NullPool` (a fresh connection per
 session) instead of the shared in-memory `async_engine` fixture. The repo's helper is
-`components/appkit-copilotkit/tests/_sql_store_support.py`:
+`components/appkit-copilotkit/tests/_sql_store_support.py` in the appkit-copilotkit repository:
 
 ```python
 from _sql_store_support import make_sql_store

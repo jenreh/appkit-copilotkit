@@ -2,8 +2,8 @@
 
 Every feature in one page: a chat plans a road trip; backend tools change shared
 state; the page draws it on `mn.map` and can edit it; a frontend tool moves the map;
-clearing asks for approval. Full source in the appkit repo:
-`app/route_planner.py` (domain logic), `app/copilotkit_route_demo.py` (agent),
+clearing asks for approval. Full source:
+in the [appkit](https://github.com/jenreh/appkit) repository, `app/route_planner.py` (domain logic), `app/copilotkit_route_demo.py` (agent),
 `app/pages/examples/copilotkit_route_examples.py` (the "Route planner" tab of
 `/examples/copilotkit`, next to the todo and sales dashboard tabs).
 
