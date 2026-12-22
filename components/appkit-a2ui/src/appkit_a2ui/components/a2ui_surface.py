@@ -12,8 +12,9 @@ from reflex.components.component import NoSSRComponent
 from reflex.vars.base import Var
 
 from appkit_a2ui.catalogs import mantine_catalog_json
+from appkit_mantine.base import MANTINE_VERSION, MantineComponentBase
 from appkit_mantine.charts import MANTINE_CHARTS_LIBRARY, RECHARTS_LIBRARY
-from appkit_mantine.maps_base import MAPS_LIBRARY
+from appkit_mantine.maps_base import MAPLIBRE_GL_DEPENDENCY, MAPS_LIBRARY
 
 _JSX = rx.asset("a2ui_mantine.jsx", shared=True)
 # importable_path omits the ?v= content hash (see appkit_mantine.maps_base).
@@ -22,8 +23,10 @@ A2UI_LIBRARY = _JSX.importable_path
 A2UI_LIB_DEPENDENCIES: list[str] = [
     "@copilotkit/a2ui-renderer@1.91.0",
     "@a2ui/web_core@0.18.0",
+    f"@mantine/core@{MANTINE_VERSION}",
     MANTINE_CHARTS_LIBRARY,
     RECHARTS_LIBRARY,
+    MAPLIBRE_GL_DEPENDENCY,
     "lucide-react",
     "zod@^4.0.0",
 ]
@@ -60,6 +63,11 @@ class A2uiSurface(NoSSRComponent):
     action_url: Var[str]
     catalog_json: Var[dict[str, Any]]
     load_maps: Var[Any]
+
+    @staticmethod
+    def _get_app_wrap_components() -> dict[tuple[int, str], rx.Component]:
+        """The renderers need the MantineProvider, also on a page without ``mn.*``."""
+        return MantineComponentBase._get_app_wrap_components()  # noqa: SLF001
 
 
 def a2ui_surface(

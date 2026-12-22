@@ -10,6 +10,7 @@ from appkit_a2ui.components import (
     a2ui_catalog_var,
     a2ui_surface,
 )
+from appkit_mantine.maps_base import MAPLIBRE_GL_DEPENDENCY
 
 JSX = Path(components.__file__).with_name("a2ui_mantine.jsx").read_text()
 
@@ -41,3 +42,14 @@ def test_surface_component_renders_catalog() -> None:
 
 def test_surface_uses_a2ui_web_core_018() -> None:
     assert "@a2ui/web_core@0.18.0" in A2UI_LIB_DEPENDENCIES
+
+
+def test_maps_work_in_an_app_without_its_own_map() -> None:
+    assert MAPLIBRE_GL_DEPENDENCY in A2UI_LIB_DEPENDENCIES
+
+
+def test_surface_brings_the_mantine_provider() -> None:
+    surface = a2ui_surface("[]", "s")
+    names = {name for _, name in surface._get_app_wrap_components()}
+    assert "MantineProvider" in names
+    assert any(dep.startswith("@mantine/core@") for dep in A2UI_LIB_DEPENDENCIES)
