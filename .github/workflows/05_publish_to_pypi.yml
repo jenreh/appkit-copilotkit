@@ -1,0 +1,112 @@
+name: 05 Build and Publish Artifacts/Libs on Release
+
+# PyPI's trusted publisher names this file, the `publish` job's environment `pypi`
+# and the repository. Rename any of them only together with the publisher on PyPI.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+
+      - name: Install dependencies
+        run: uv sync --locked --all-packages
+
+      - name: Pytest
+        run: uv run pytest -q
+
+  build:
+    name: Build
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+
+      - name: Check that the tag matches the package version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          if [ "v${version}" != "${TAG}" ]; then
+            echo "::error::Tag ${TAG} does not match the version ${version} in pyproject.toml"
+            exit 1
+          fi
+
+      - name: UV Build
+        run: uv build --all-packages
+
+      - name: Check that appkit-a2ui installs and runs alone
+        run: |
+          uv venv --python 3.13 "$RUNNER_TEMP/a2ui"
+          uv pip install --python "$RUNNER_TEMP/a2ui" dist/appkit_a2ui-*.whl
+          "$RUNNER_TEMP/a2ui/bin/python" -c "from appkit_a2ui.prompts import build_a2ui_prompt; build_a2ui_prompt()"
+          "$RUNNER_TEMP/a2ui/bin/python" -c "import appkit_a2ui.components"
+
+      - name: Check that appkit-copilotkit installs and runs
+        # It needs the new appkit-a2ui, which is not on PyPI yet.
+        run: |
+          uv venv --python 3.14 "$RUNNER_TEMP/copilotkit"
+          uv pip install --python "$RUNNER_TEMP/copilotkit" dist/appkit_a2ui-*.whl dist/appkit_copilotkit-*.whl
+          "$RUNNER_TEMP/copilotkit/bin/python" -c "import appkit_copilotkit, appkit_copilotkit.configuration"
+
+      - name: Upload the distributions
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    # Trusted publishing: no API token is stored in the repo, and only this job,
+    # which runs no project code, can request the OIDC token.
+    # Set up once, see docs/developer/release.md.
+    environment:
+      name: pypi
+      url: https://pypi.org/project/appkit-copilotkit/
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+
+      - name: Download the distributions
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+
+      # First, because appkit-copilotkit needs exactly this version.
+      - name: Publish appkit-a2ui to PyPI
+        run: uv publish --trusted-publishing always dist/appkit_a2ui-*
+
+      - name: Publish appkit-copilotkit to PyPI
+        run: uv publish --trusted-publishing always dist/appkit_copilotkit-*

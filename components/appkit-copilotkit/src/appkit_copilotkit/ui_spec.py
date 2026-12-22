@@ -57,7 +57,7 @@ class UINode(BaseModel):
             "that takes a component (left_section, icon, label) may be a node."
         ),
     )
-    children: list["UINode | str"] = Field(
+    children: list[UINode | str] = Field(
         default_factory=list, description="Child nodes or plain text."
     )
     action: UIAction | None = Field(
@@ -87,7 +87,7 @@ class UINode(BaseModel):
 def _signature_params(factory: object) -> frozenset[str]:
     try:
         params = inspect.signature(factory).parameters.values()  # type: ignore[arg-type]
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return frozenset()
     keyword_kinds = (
         inspect.Parameter.KEYWORD_ONLY,
@@ -109,7 +109,7 @@ def _suggest(word: str, options: list[str] | frozenset[str]) -> str:
     return f"; did you mean {', '.join(close)}?" if close else ""
 
 
-def _children(node: UINode) -> list["UINode | str"]:
+def _children(node: UINode) -> list[UINode | str]:
     """The children to build; a marker without content gets the default pin."""
     if node.type != "map.marker" or any(
         isinstance(child, UINode) and child.type == "marker.content"

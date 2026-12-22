@@ -1,0 +1,102 @@
+name: 01 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  commits:
+    # The hook can be skipped with --no-verify, so pull requests are checked again.
+    name: Conventional Commits
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the commit messages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/check_commit_msg.py --range "${BASE_SHA}..${HEAD_SHA}"
+
+  python:
+    name: Lint and test (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.14"]
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked --all-packages
+
+      - name: Ruff lint
+        run: uv run ruff check .
+
+      - name: Ruff format
+        run: uv run ruff format --check .
+
+      - name: Import contracts
+        run: uv run lint-imports
+
+      - name: Pytest
+        run: uv run pytest -q --cov
+
+      - name: Pytest of the A2UI example
+        working-directory: examples/a2ui-playground
+        run: uv run --project ../.. pytest -q
+
+      - name: Pytest of the CopilotKit example
+        working-directory: examples/copilotkit-chat
+        run: uv run --project ../.. pytest -q
+
+  a2ui-alone:
+    # It supports an older Python than appkit-copilotkit. Only what it declares is
+    # installed, so a missing dependency fails here.
+    name: appkit-a2ui alone (Python 3.13)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: true
+
+      - name: Pytest
+        # --confcutdir skips the conftest.py of the workspace, which needs appkit-commons.
+        run: >-
+          uv run --isolated --no-project --python 3.13
+          --with "./components/appkit-a2ui[fastmcp]"
+          --with pytest==9.2.0 --with pytest-asyncio==1.5.0
+          pytest -q --confcutdir=components/appkit-a2ui components/appkit-a2ui/tests

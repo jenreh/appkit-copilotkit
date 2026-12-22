@@ -1,0 +1,15 @@
+{
+  "name": "appkit-copilotkit",
+  "description": "Agent skills for the appkit-copilotkit and appkit-a2ui packages.",
+  "owner": {
+    "name": "Jens Rehpöhler",
+    "url": "https://github.com/jenreh"
+  },
+  "plugins": [
+    {
+      "name": "appkit-copilotkit",
+      "source": "./agent-plugin",
+      "description": "Agent chats and generated user interfaces for Reflex apps with appkit-copilotkit and appkit-a2ui: chat components, pydantic-ai agents, tools in the browser, approvals, shared state, cards, stored threads, A2UI surfaces, the Mantine catalog, streaming and MCP tools with a user interface."
+    }
+  ]
+}

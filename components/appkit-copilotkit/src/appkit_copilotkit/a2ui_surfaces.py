@@ -73,7 +73,7 @@ def surface_snapshot(
 def _args(part: ToolCallPart) -> dict[str, Any]:
     try:
         args = part.args_as_dict()
-    except (ValueError, TypeError):
+    except ValueError, TypeError:
         return {}
     return args if isinstance(args, dict) else {}
 
@@ -151,7 +151,7 @@ def _replay_render(
             catalog_id=catalog_id,
             fmt=detect_format(spec, default_format),
         )
-    except (A2uiSpecError, ValueError):
+    except A2uiSpecError, ValueError:
         logger.debug("Skipping unreplayable surface %s", sid)
         return
     surfaces[sid] = SurfaceRecord(

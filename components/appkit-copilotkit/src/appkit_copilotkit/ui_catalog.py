@@ -99,7 +99,7 @@ def _prop_docs(cls: type) -> Mapping[str, str]:
     """Attribute docstrings (``prop: Var[int]`` followed by a string)."""
     try:
         source = textwrap.dedent(inspect.getsource(cls))
-    except (OSError, TypeError):
+    except OSError, TypeError:
         return {}
     body = ast.parse(source).body
     if not body or not isinstance(body[0], ast.ClassDef):
@@ -170,7 +170,7 @@ class UICatalog:
         *,
         exclude: Iterable[str] = DEFAULT_EXCLUDE,
         extra: Mapping[str, Callable[..., rx.Component]] | None = None,
-    ) -> "UICatalog":
+    ) -> UICatalog:
         """Every component factory a module exports (``__all__``).
 
         Namespaces add their members (``card.section``); plain helper
