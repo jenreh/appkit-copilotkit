@@ -1,0 +1,61 @@
+{
+  "title": "appkit-copilotkit",
+  "description": "Agent chats and generated user interfaces for Reflex",
+  "styles": ["custom.css"],
+  "themeConfig": {
+    "nav": [
+      { "text": "User", "link": "/user/", "activeMatch": "^/user/" },
+      { "text": "Examples", "link": "/examples/", "activeMatch": "^/examples/" },
+      { "text": "Developer", "link": "/developer/", "activeMatch": "^/developer/" }
+    ],
+    "sidebar": {
+      "/": [{ "text": "appkit-copilotkit", "link": "/" }],
+      "/user/": [
+        {
+          "text": "Start",
+          "items": [{ "text": "Choose your package", "link": "/user/" }]
+        },
+        {
+          "text": "appkit-copilotkit",
+          "items": [
+            { "text": "Build a chat", "link": "/user/chat" },
+            { "text": "Tools and shared state", "link": "/user/tools" },
+            { "text": "Cards", "link": "/user/cards" },
+            { "text": "Settings and threads", "link": "/user/threads" }
+          ]
+        },
+        {
+          "text": "appkit-a2ui",
+          "items": [
+            { "text": "Draw surfaces", "link": "/user/surfaces" },
+            { "text": "Surfaces from MCP tools", "link": "/user/mcp" }
+          ]
+        }
+      ],
+      "/examples/": [
+        {
+          "text": "Examples",
+          "items": [
+            { "text": "Overview", "link": "/examples/" },
+            { "text": "CopilotKit chat", "link": "/examples/copilotkit-chat" },
+            { "text": "A2UI playground", "link": "/examples/a2ui-playground" }
+          ]
+        }
+      ],
+      "/developer/": [
+        {
+          "text": "Developer",
+          "items": [
+            { "text": "Overview", "link": "/developer/" },
+            { "text": "Architecture", "link": "/developer/architecture" },
+            { "text": "Release", "link": "/developer/release" }
+          ]
+        }
+      ]
+    },
+    "socialLinks": [
+      { "icon": "github", "link": "https://github.com/jenreh/appkit-copilotkit" }
+    ],
+    "footer": { "message": "Released under the MIT License." }
+  }
+}

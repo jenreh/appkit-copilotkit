@@ -1,5 +1,11 @@
 # appkit-copilotkit
 
+  ![Version](https://img.shields.io/badge/version-0.5.0-blue)
+  [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/jenreh/appkit-copilotkit/blob/main/LICENSE.md)
+  [![Python](https://img.shields.io/badge/python-3.14%2B-orange)](https://www.python.org)
+
+[User guide](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/user/index.md) • [Example app](https://github.com/jenreh/appkit-copilotkit/tree/main/examples/copilotkit-chat) • [appkit-a2ui](https://github.com/jenreh/appkit-copilotkit/blob/main/components/appkit-a2ui/README.md)
+
 This package wraps the CopilotKit v2 React UI (`@copilotkit/react-core/v2`, pinned to 1.91.0) as Reflex components. It also has a Python runtime for the CopilotKit wire contract (`/info`, `/agent/{id}/run`, `/connect`, `/stop`), so no Node server is needed. The runtime runs pydantic-ai agents through the AG-UI adapter.
 
 ## Backend
@@ -17,7 +23,7 @@ from appkit_copilotkit.backend.runtime import (
 
 registry = agent_registry()
 registry.register(
-    AgentRegistration(agent_id="default", agent=Agent("openai:gpt-5-mini"))
+    AgentRegistration(agent_id="default", agent=Agent("openrouter:openrouter/free"))
 )
 api_app.include_router(create_copilotkit_router(registry))
 ```
@@ -34,8 +40,8 @@ app:
     conversation_store: database  # none | memory | database
     agents:
       assistant:
-        model: openai:gpt-5-mini
-        api_key: secret:openai-api-key
+        model: openrouter:openrouter/free
+        api_key: secret:openrouter-api-key
         instructions: You are a helpful assistant.
 ```
 
@@ -78,8 +84,8 @@ A failed run sends an error code and a general text to the browser. The real err
 
 Pass a pydantic-ai `ConversationStore` as `create_copilotkit_router(..., conversation_store=...)` to keep each thread on the server, scoped per user. A chat that mounts again with the same `thread_id` gets its history back on `/connect`, cards included. A stopped run keeps its partial answer, and a failed run keeps the question. `conversation_store(config)` builds the store that `conversation_store` in the config names: `memory` (`InMemoryConversationStore`, the default, lost on restart), `database` (`SqlConversationStore`, kept in the app database) or `none`.
 
-`SqlConversationStore` keeps threads in the tables `copilotkit_conversations` and `copilotkit_conversation_entries`; create them with an Alembic migration (the repository has one, `2026_12_09_add_copilotkit_conversations.py`). Message contents, titles, metadata and pending tool calls are encrypted with the database `encryption_key`. Deleting a thread also deletes the messages no other thread shares.
+`SqlConversationStore` keeps threads in the tables `copilotkit_conversations` and `copilotkit_conversation_entries`; create them [with your migrations or at the start](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/user/threads.md#create-the-tables). Message contents, titles, metadata and pending tool calls are encrypted with the database `encryption_key`. Deleting a thread also deletes the messages no other thread shares.
 
 ## Limits
 
-Run tracking is in memory and single process. The [runtime reference](https://github.com/jenreh/appkit/blob/main/skills/appkit-copilotkit/references/runtime.md) describes the wire contract.
+Run tracking is in memory and single process. The [runtime reference](https://github.com/jenreh/appkit-copilotkit/blob/main/agent-plugin/skills/appkit-copilotkit/references/runtime.md) describes the wire contract.
