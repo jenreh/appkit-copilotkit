@@ -186,7 +186,7 @@ AgentRegistration(agent_id="chat", agent=agent, prepare_run=prepare)
 ## Errors, limits and stopped runs
 
 - The browser gets a code (`run_failed`, `model_rate_limited`, `model_overloaded`) and
-  a general text; the real error is in the server log. `expose_errors=True` on the
+  a general text for this code; the real error is in the server log. `expose_errors=True` on the
   registration sends the real text. Use it for demos only.
 - `RunOptions.max_requests` (default 50) limits the model requests of one turn, not of
   the whole thread.

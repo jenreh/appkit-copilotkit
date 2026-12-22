@@ -23,7 +23,7 @@ from appkit_auth.users import User
 from appkit_copilotkit.backend.runtime.a2ui_run import filter_context
 from appkit_copilotkit.backend.runtime.a2ui_stream import A2uiStreamTransformer
 from appkit_copilotkit.backend.runtime.adapter import (
-    INTERNAL_ERROR_CODES,
+    PUBLIC_MESSAGES,
     RUN_FAILED,
     RUN_FAILED_MESSAGE,
 )
@@ -188,8 +188,8 @@ class AgentRun:
         )
         if not self._completed and self._unfinished is None:
             self._unfinished = _Unfinished("failed", tuple(messages))
-        if event.code in INTERNAL_ERROR_CODES and not self.agent.expose_errors:
-            event.message = RUN_FAILED_MESSAGE
+        if event.code in PUBLIC_MESSAGES and not self.agent.expose_errors:
+            event.message = PUBLIC_MESSAGES[event.code]
         return event
 
     async def _save(self, messages: Sequence[ModelMessage]) -> None:

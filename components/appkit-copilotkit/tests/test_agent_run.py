@@ -416,3 +416,23 @@ class TestMcpAppRequests:
 )
 def test_failures_get_a_code(error: Exception, code: str) -> None:
     assert error_code(error) == code
+
+
+@pytest.mark.parametrize(
+    ("status", "text"),
+    [(429, "limit"), (503, "overloaded"), (401, "The run failed.")],
+)
+def test_the_browser_learns_why_the_model_refused(status: int, text: str) -> None:
+    async def refuse(
+        _messages: list[ModelMessage], _info: AgentInfo
+    ) -> AsyncIterator[str]:
+        raise ModelHTTPError(status, "m", body="internal detail")
+        yield ""
+
+    agent = Agent(FunctionModel(stream_function=refuse))
+    runtime = Runtime(AgentRegistration("default", agent))
+    with runtime.client() as client:
+        error = _run(client, _user("hi"))[-1]
+    assert error["type"] == "RUN_ERROR"
+    assert text in error["message"]
+    assert "internal detail" not in error["message"]

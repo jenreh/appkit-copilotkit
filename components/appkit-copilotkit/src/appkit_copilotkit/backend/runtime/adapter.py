@@ -17,8 +17,17 @@ RUN_FAILED_MESSAGE: Final = "The run failed."
 _CODE_BY_STATUS: Final[Mapping[int, str]] = MappingProxyType(
     {429: "model_rate_limited", 503: "model_overloaded", 529: "model_overloaded"}
 )
-# Their texts come from libraries and providers, not from us.
-INTERNAL_ERROR_CODES: Final = frozenset({RUN_FAILED, *_CODE_BY_STATUS.values()})
+# The errors with these codes have texts from libraries and providers. The browser gets
+# these texts instead.
+PUBLIC_MESSAGES: Final[Mapping[str, str]] = MappingProxyType(
+    {
+        RUN_FAILED: RUN_FAILED_MESSAGE,
+        "model_rate_limited": (
+            "The limit of requests to the model is reached. Try again later."
+        ),
+        "model_overloaded": "The model is overloaded. Try again in a moment.",
+    }
+)
 
 
 def error_code(error: Exception) -> str:
