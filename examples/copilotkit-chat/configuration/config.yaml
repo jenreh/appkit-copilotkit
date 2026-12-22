@@ -1,0 +1,23 @@
+profile: local
+app:
+  version: "0.1.0"
+  name: copilotkit-chat
+  logging: logging.yaml
+  database:
+    type: sqlite
+    url: sqlite+aiosqlite:///chat.db
+    encryption_key: secret:app-db-encryption-key
+  authentication:
+    # The address that users type into the browser.
+    server_url: http://localhost
+    server_port: 3000
+    # Writes emails to the log, so you need no mail service.
+    email_provider:
+      provider: mock
+  copilotkit:
+    # Keeps the chats in the database, so they survive a restart.
+    conversation_store: database
+  chat:
+    # The free router of OpenRouter. It chooses a free model for each request.
+    model: openrouter:openrouter/free
+    api_key: secret:openrouter-api-key

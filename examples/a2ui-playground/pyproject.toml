@@ -1,0 +1,23 @@
+[project]
+name = "a2ui-playground"
+version = "0.1.0"
+description = "Example: a Reflex app that draws A2UI surfaces, without a login and without a model"
+requires-python = ">=3.14"
+dependencies = ["appkit-a2ui[fastmcp]"]
+
+[dependency-groups]
+dev = ["pytest>=9.2.0", "pytest-asyncio>=1.5.0"]
+
+[tool.uv]
+package = false
+
+# Use the package of this checkout. Remove this section in your own project, so that uv
+# installs the package from PyPI.
+[tool.uv.sources]
+appkit-a2ui = { path = "../../components/appkit-a2ui", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

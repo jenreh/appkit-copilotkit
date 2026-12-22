@@ -1,0 +1,28 @@
+[project]
+name = "copilotkit-chat"
+version = "0.1.0"
+description = "Example: a Reflex app with CopilotKit chats, tools, approvals, cards and A2UI surfaces"
+requires-python = ">=3.14"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "appkit-copilotkit",
+    "pydantic-ai-slim[openrouter]>=2.80.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2.0", "pytest-asyncio>=1.5.0"]
+
+[tool.uv]
+package = false
+
+# Use the packages of this checkout. Remove this section in your own project, so that uv
+# installs the packages from PyPI.
+[tool.uv.sources]
+appkit-a2ui = { path = "../../components/appkit-a2ui", editable = true }
+appkit-copilotkit = { path = "../../components/appkit-copilotkit", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
