@@ -14,6 +14,20 @@
 			"command": "task lint",
 			"isBackground": false,
 			"group": "build"
+		},
+		{
+			"label": "example: A2UI playground",
+			"type": "shell",
+			"command": "task example:a2ui",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "example: CopilotKit chat",
+			"type": "shell",
+			"command": "task example:chat",
+			"isBackground": true,
+			"problemMatcher": []
 		}
 	]
 }

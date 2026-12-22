@@ -39,6 +39,31 @@ tasks:
       - echo "🔒 Installing pre-commit hooks..."
       - uv run pre-commit install --install-hooks
 
+  # ----------------------------------------------------------------------------
+  # Examples. They use the environment of this checkout.
+  # ----------------------------------------------------------------------------
+
+  example:a2ui:
+    desc: Start the A2UI playground on http://localhost:3001. It needs no key. Other port with PORT=3100
+    dir: examples/a2ui-playground
+    vars:
+      PORT: '{{.PORT | default "3001"}}'
+    interactive: true
+    cmd: uv run --project ../.. reflex run --frontend-port {{.PORT}} {{.CLI_ARGS}}
+
+  example:chat:
+    desc: Start the chat example on http://localhost:3000. The first start asks for a free OpenRouter key. Other port with PORT=3100, other model of OpenRouter with MODEL=<name>
+    dir: examples/copilotkit-chat
+    vars:
+      PORT: '{{.PORT | default "3000"}}'
+    env:
+      # The login refuses chats from any other address than this one.
+      APP__AUTHENTICATION__SERVER_PORT: "{{.PORT}}"
+    interactive: true
+    cmds:
+      - uv run --project ../.. python -m chat_app.prepare
+      - '{{if .MODEL}}APP__CHAT__MODEL="openrouter:{{.MODEL}}" {{end}}uv run --project ../.. reflex run --frontend-port {{.PORT}} {{.CLI_ARGS}}'
+
   skill:sync:
     desc: Copy the skills into the jenreh-reflex plugin of agent-skills
     vars:

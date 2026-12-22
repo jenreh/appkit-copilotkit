@@ -1,6 +1,8 @@
 """The states of the pages."""
 
-from typing import Any
+from collections.abc import Mapping
+from types import MappingProxyType
+from typing import Any, Final
 from uuid import uuid4
 
 import reflex as rx
@@ -8,6 +10,25 @@ from reflex.event import EventSpec
 
 from appkit_copilotkit import reject_tool_call, resolve_tool_call, tool_call_expired
 from chat_app.agents.todos import COLORS, SET_COLOR
+
+# The code says what happened. `config.yaml` uses the free models of OpenRouter, so the texts
+# say what to do there.
+RUN_ERRORS: Final[Mapping[str, str]] = MappingProxyType(
+    {
+        "model_rate_limited": (
+            "OpenRouter accepts no more free requests today. The limit counts again from "
+            "midnight UTC. With credits you get more: "
+            "https://openrouter.ai/settings/credits. Or set another model in config.yaml."
+        ),
+        "run_failed": "The agent failed. The terminal of the app shows the reason.",
+    }
+)
+
+
+def run_error_text(info: Mapping[str, Any]) -> str:
+    """What the page says when an agent fails."""
+    message = str(info.get("message") or "The agent failed.")
+    return RUN_ERRORS.get(str(info.get("code")), message)
 
 
 class ThreadState(rx.State):
@@ -32,7 +53,7 @@ class ThreadState(rx.State):
 
     @rx.event
     def show_run_error(self, info: dict[str, Any]) -> EventSpec:
-        return rx.toast.error(str(info.get("message", "The agent failed.")))
+        return rx.toast.error(run_error_text(info), duration=20_000, close_button=True)
 
 
 class TodosState(rx.State):
