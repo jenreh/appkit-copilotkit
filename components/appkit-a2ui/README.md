@@ -6,13 +6,17 @@
 
 [Surfaces](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/user/surfaces.md) • [MCP tools](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/user/mcp.md) • [Example app](https://github.com/jenreh/appkit-copilotkit/tree/main/examples/a2ui-playground)
 
-A2UI v1.0 for Reflex: catalogs (the standard basic catalog and an
-appkit Mantine catalog with charts, tables and a MapLibre map), streaming
-compilation of A2UI Express, validation, model prompts, the user-action
-messages, a FastMCP helper and the Mantine renderer (`AppkitA2uiSurface`).
+[A2UI](https://a2ui.org) 1.0 for [Reflex](https://reflex.dev) apps and
+[FastMCP](https://gofastmcp.com) servers. A model, a server or your code describes a user
+interface as text, and this package checks it and draws it with Mantine components.
 
-Use it alone in a Reflex app or an MCP server, or together with `appkit-copilotkit`,
-which streams surfaces into a chat (`ck(..., a2ui=True)`).
+![The text of a dashboard on the left, and the dashboard on the right](https://raw.githubusercontent.com/jenreh/appkit-copilotkit/main/docs/images/playground-express.jpg)
+
+```sh
+uv add appkit-a2ui
+```
+
+Use it alone, or together with `appkit-copilotkit`, which streams surfaces into a chat.
 
 ## Draw a surface
 
@@ -38,10 +42,21 @@ def sales() -> rx.Component:
     return a2ui_surface(json.dumps(messages), "sales")
 ```
 
-`SurfaceStream` compiles the text while a model writes it, `build_a2ui_prompt()` teaches a
-model the language, and `a2ui_surface(..., action_url=...)` sends clicks to your route.
+## What it can do
 
-## FastMCP server (extra `fastmcp`, FastMCP 4)
+| You want | Use | Guide |
+| --- | --- | --- |
+| Draw a surface | `compile_spec`, `a2ui_surface` | [On a page](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/user/surfaces.md#on-a-page) |
+| Teach a model the language | `build_a2ui_prompt` | [Write A2UI Express](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/user/surfaces.md#write-a2ui-express) |
+| Draw while a model writes | `SurfaceStream` | [While a model writes](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/user/surfaces.md#while-a-model-writes) |
+| Answer clicks and forms | `a2ui_surface(..., action_url=...)`, `A2uiAction` | [Answer clicks](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/user/surfaces.md#answer-clicks) |
+| Check what a server sends | `validate_messages` | [The client](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/user/mcp.md#the-client) |
+
+## Give an MCP tool a surface
+
+```sh
+uv add "appkit-a2ui[fastmcp]"
+```
 
 ```python
 from fastmcp import FastMCP
@@ -59,6 +74,5 @@ def dashboard() -> dict:
 register_a2ui_actions(mcp, lambda action: [])  # a2ui_action / a2ui_error
 ```
 
-Without the client capability `org.a2ui/ui` the tool returns plain text only.
-The tool's text result is the JSON of the data, so clients that only see the
-text (the assistant) can still bind it.
+A client that does not know A2UI gets the data as text.
+[Surfaces from MCP tools](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/user/mcp.md) explains the server and the client.

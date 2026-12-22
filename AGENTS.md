@@ -25,6 +25,7 @@ the `jenreh-reflex` plugin.
 
 - `task test`: pytest, coverage must stay at 80% or more.
 - `task test:examples`: the tests of the example apps.
+- `task example:a2ui` and `task example:chat`: start an example from the root.
 - `task lint`: ruff (rewrites files), ty and import-linter.
 - `task pyi`: generates the stubs again. Run it after a change of component props.
 - Add dependencies with `uv add --package <name>`, so uv.lock stays in step.
@@ -43,6 +44,10 @@ the `jenreh-reflex` plugin.
   lists them in `lib_dependencies`. Check new ones in an app that uses nothing else.
 - `import appkit_copilotkit` must stay cheap. The components load only when
   `copilotkit` is used, because their import copies files into the app.
+- The examples have fixed ports. If Reflex chose another one, the login would refuse the
+  chats with the error 403.
+- The screenshots in `docs/images` come from the examples. The chats in them use the scripts
+  of the tests instead of a model. Make new ones when a page changes.
 - Real models are slow and random, so tests use `FunctionModel`. Check a change of a
   prompt or a tool with a real model too.
 - appkit creates the tables of the conversations with its own Alembic migration. A changed

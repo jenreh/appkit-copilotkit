@@ -12,8 +12,8 @@ hero:
       text: Draw surfaces
       link: /user/surfaces
     - theme: alt
-      text: Choose your package
-      link: /user/
+      text: Try the examples
+      link: /examples/
 features:
   - icon: "lucide:message-circle"
     title: Chat

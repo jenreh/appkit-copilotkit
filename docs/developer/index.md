@@ -7,12 +7,18 @@ The dev container has both.
 
 ```sh
 task init
-task test
-task test:examples
-task lint
 ```
 
-`task --list` shows all commands. `task pre-commit` runs every hook, including the secret scan.
+| Command | Does |
+| --- | --- |
+| `task example:a2ui`, `task example:chat` | Start an [example](../examples/index.md) |
+| `task test` | Runs the tests of the packages with coverage |
+| `task test:examples` | Runs the tests of the examples |
+| `task lint` | Formats the code, checks the types and the [import rules](architecture.md#import-rules) |
+| `task pyi` | Generates the [stubs](#stubs) again |
+| `task pre-commit` | Runs every hook, including the secret scan |
+
+`task --list` shows all commands.
 
 ## Rules
 

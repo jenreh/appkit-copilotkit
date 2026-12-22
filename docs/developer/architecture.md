@@ -16,6 +16,8 @@
 
 ## A message from the user
 
+![The chat sends a message to the runtime. The runtime runs the agent and streams the answer.](../diagrams/chat.svg)
+
 1. The browser posts the message to `/agent/<id>/run` in the format of
    [AG-UI](https://docs.ag-ui.com).
 2. The router checks the session and whether the thread belongs to the user.

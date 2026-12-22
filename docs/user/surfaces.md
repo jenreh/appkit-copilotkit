@@ -1,7 +1,10 @@
 # Draw surfaces
 
 [A2UI](https://a2ui.org) describes a user interface as data. A model, a server or your code
-writes the description, and `appkit-a2ui` draws it with Mantine.
+writes the description, and `appkit-a2ui` draws it with Mantine. To try it, run
+`task example:a2ui` in a checkout of the repository.
+
+![The text of a dashboard on the left, and the dashboard on the right](../images/playground-express.jpg)
 
 ## On a page
 

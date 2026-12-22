@@ -8,7 +8,7 @@
   [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/jenreh/appkit-copilotkit/blob/main/LICENSE.md)
   [![Python](https://img.shields.io/badge/python-3.14%2B-orange)](https://www.python.org)
 
-  [Chats](#appkit-copilotkit-for-chats) • [Surfaces](#appkit-a2ui-for-surfaces) • [Examples](#examples) • [User guide](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/user/index.md) • [Developer guide](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/developer/index.md)
+  [Try it](#try-it) • [Chats](#appkit-copilotkit-for-chats) • [Surfaces](#appkit-a2ui-for-surfaces) • [User guide](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/user/index.md) • [Developer guide](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/developer/index.md)
 
 </div>
 
@@ -23,6 +23,27 @@ This repository has two packages for [Reflex](https://reflex.dev) apps:
 
 `appkit-copilotkit` uses `appkit-a2ui`, so an agent can also draw surfaces in a chat. Use
 `appkit-a2ui` alone if your app has no chat.
+
+![An agent has added todos to the list on the page, and asks before it clears the list](https://raw.githubusercontent.com/jenreh/appkit-copilotkit/main/docs/images/chat-todos.jpg)
+
+## Try it
+
+You need [uv](https://docs.astral.sh/uv/) and [Task](https://taskfile.dev).
+
+```sh
+git clone https://github.com/jenreh/appkit-copilotkit.git
+cd appkit-copilotkit
+task example:a2ui
+```
+
+| Command | Shows | Address | You need |
+| --- | --- | --- | --- |
+| `task example:a2ui` | An editor for surfaces, and a surface from an MCP tool | <http://localhost:3001> | Nothing |
+| `task example:chat` | Three agents: a shared todo list with approvals, cards with charts and forms, surfaces with a map | <http://localhost:3000> | A free key from [OpenRouter](https://openrouter.ai/settings/keys). The first start asks for it |
+
+The [example pages](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/examples/index.md)
+have things to try and explain the code. [appkit](https://github.com/jenreh/appkit) has more pages
+with these packages, such as a route planner.
 
 ## appkit-copilotkit for chats
 
@@ -55,7 +76,7 @@ def chat() -> rx.Component:
 ```
 
 [Build your first chat](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/user/chat.md)
-shows the whole app with the settings and the router.
+shows the whole app, from the installation to the first answer.
 
 ## appkit-a2ui for surfaces
 
@@ -94,16 +115,6 @@ def sales() -> rx.Component:
 
 [Draw surfaces](https://github.com/jenreh/appkit-copilotkit/blob/main/docs/user/surfaces.md)
 explains the language and how your app answers clicks.
-
-## Examples
-
-| Example | Shows | Needs |
-| --- | --- | --- |
-| [copilotkit-chat](https://github.com/jenreh/appkit-copilotkit/tree/main/examples/copilotkit-chat) | Three agents: a shared todo list with approvals, cards with charts and forms, surfaces with a map | A free key from [OpenRouter](https://openrouter.ai) |
-| [a2ui-playground](https://github.com/jenreh/appkit-copilotkit/tree/main/examples/a2ui-playground) | An editor for surfaces, and a surface from an MCP tool | Nothing |
-
-[appkit](https://github.com/jenreh/appkit) has more pages with these packages, such as a
-route planner.
 
 ## Skills for coding agents
 

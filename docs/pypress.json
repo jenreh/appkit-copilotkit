@@ -13,7 +13,10 @@
       "/user/": [
         {
           "text": "Start",
-          "items": [{ "text": "Choose your package", "link": "/user/" }]
+          "items": [
+            { "text": "Choose your package", "link": "/user/" },
+            { "text": "Problems", "link": "/user/problems" }
+          ]
         },
         {
           "text": "appkit-copilotkit",
@@ -21,7 +24,8 @@
             { "text": "Build a chat", "link": "/user/chat" },
             { "text": "Tools and shared state", "link": "/user/tools" },
             { "text": "Cards", "link": "/user/cards" },
-            { "text": "Settings and threads", "link": "/user/threads" }
+            { "text": "Settings and threads", "link": "/user/threads" },
+            { "text": "Test your agents", "link": "/user/testing" }
           ]
         },
         {

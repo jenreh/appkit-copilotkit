@@ -1,5 +1,9 @@
 # Cards
 
+A card is an answer with charts, tables or inputs.
+
+![A bar chart with the sales of the year inside an answer](../images/chat-cards.jpg)
+
 ## Write a card in Python
 
 A tool builds the card from `mn.*` components and returns it with `card_payload`:
