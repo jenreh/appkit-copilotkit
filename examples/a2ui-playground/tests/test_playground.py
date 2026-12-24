@@ -1,13 +1,16 @@
 """The specs, the clicks and the MCP tool, without a browser."""
 
 import json
+import time
 from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
 from fastmcp import Client
 
+from appkit_a2ui.actions import A2uiAction
 from appkit_a2ui.validation import A2uiSpecError
+from playground.actions import answer
 from playground.api import ACTION_PATH, api
 from playground.mcp_host import call_tool
 from playground.mcp_server import SURFACE_ID as MCP_SURFACE_ID
@@ -78,6 +81,34 @@ def test_the_form_accepts_correct_values() -> None:
 
 def test_a_form_without_values_is_refused() -> None:
     assert all(click("sign_up", form="broken")["/errors"].values())
+
+
+@pytest.mark.parametrize(
+    ("email", "valid"),
+    [
+        ("ada@mail.example.com", True),
+        ("ada@example", False),
+        ("ada@.com", False),
+        ("ada@example.", False),
+        ("ada@exam ple.com", False),
+        ("ada@example.com@", False),
+    ],
+)
+def test_the_form_checks_the_email_address(email: str, valid: bool) -> None:
+    errors = click("sign_up", form={"name": "Ada", "email": email})["/errors"]
+    assert (not errors["email"]) is valid
+
+
+def test_a_long_wrong_email_address_is_refused_quickly() -> None:
+    form = {"name": "Ada", "email": "a@" + "!." * 30_000 + "@"}
+    # Without validation, because the size limit of an action hides slow checks.
+    action = A2uiAction.model_construct(
+        name="sign_up", surface_id=SURFACE_ID, context={"form": form}
+    )
+    start = time.perf_counter()
+    messages = answer(action)
+    assert time.perf_counter() - start < 1
+    assert messages[0]["updateDataModel"]["value"]["email"]
 
 
 async def test_the_mcp_tool_brings_its_layout_and_data() -> None:

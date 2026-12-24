@@ -15,7 +15,8 @@ PLACES: Final = {
     "museum": "Museum Island: five museums. Plan half a day.",
     "eastside": "East Side Gallery: 1.3 km of the Berlin Wall, full of murals.",
 }
-_EMAIL: Final = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
+# Only one dot of the domain can match `\.`, so a long wrong value stays fast.
+_EMAIL: Final = re.compile(r"[^@\s]+@[^@\s][^@\s.]*\.[^@\s]+")
 
 
 def answer(action: A2uiAction) -> list[dict[str, Any]]:
