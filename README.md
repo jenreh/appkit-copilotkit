@@ -4,7 +4,7 @@
 
   **Agent chats and generated user interfaces for Reflex**
 
-  ![Version](https://img.shields.io/badge/version-0.5.0-blue)
+  ![Version](https://img.shields.io/badge/version-0.6.0-blue)
   [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/jenreh/appkit-copilotkit/blob/main/LICENSE.md)
   [![Python](https://img.shields.io/badge/python-3.14%2B-orange)](https://www.python.org)
 

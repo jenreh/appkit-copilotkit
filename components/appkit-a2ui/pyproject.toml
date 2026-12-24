@@ -1,6 +1,6 @@
 [project]
 name = "appkit-a2ui"
-version = "0.5.0"
+version = "0.6.0"
 description = "A2UI v1.0 for Reflex: catalogs, streaming compiler, Mantine renderer and FastMCP helper"
 readme = "README.md"
 requires-python = ">=3.13"

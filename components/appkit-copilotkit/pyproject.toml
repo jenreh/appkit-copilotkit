@@ -1,6 +1,6 @@
 [project]
 name = "appkit-copilotkit"
-version = "0.5.0"
+version = "0.6.0"
 description = "CopilotKit chats for Reflex, with a Python runtime for pydantic-ai agents"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -19,7 +19,7 @@ classifiers = [
 ]
 dependencies = [
     "ag-ui-protocol>=1.0.0",
-    "appkit-a2ui==0.5.0",
+    "appkit-a2ui==0.6.0",
     "appkit-auth>=2.0.0",
     "appkit-commons>=2.0.0",
     "appkit-mantine>=1.25.0",

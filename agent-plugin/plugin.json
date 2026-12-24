@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "appkit-copilotkit",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Agent chats and generated user interfaces for Reflex apps with appkit-copilotkit and appkit-a2ui: chat components, pydantic-ai agents, tools in the browser, approvals, shared state, cards, stored threads, A2UI surfaces, the Mantine catalog, streaming and MCP tools with a user interface.",
   "author": {
     "name": "Jens Rehpöhler"

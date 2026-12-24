@@ -135,7 +135,7 @@ wheels = [
 
 [[package]]
 name = "appkit-a2ui"
-version = "0.5.0"
+version = "0.6.0"
 source = { editable = "components/appkit-a2ui" }
 dependencies = [
     { name = "a2ui-agent-sdk" },
@@ -203,7 +203,7 @@ wheels = [
 
 [[package]]
 name = "appkit-copilotkit"
-version = "0.5.0"
+version = "0.6.0"
 source = { editable = "components/appkit-copilotkit" }
 dependencies = [
     { name = "ag-ui-protocol" },
@@ -236,7 +236,7 @@ requires-dist = [
 
 [[package]]
 name = "appkit-copilotkit-workspace"
-version = "0.5.0"
+version = "0.6.0"
 source = { virtual = "." }
 
 [package.dev-dependencies]
